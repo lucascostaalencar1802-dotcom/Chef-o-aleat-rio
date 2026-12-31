@@ -1,0 +1,15 @@
+name: ChefaoAleatorio
+version: 1.0.0
+main: br.com.servidorcritos.chefao.ChefaoAleatorio
+api-version: '1.20'
+author: ServidorCritos
+description: Chefões aleatórios com níveis, habilidades e barra de chefe.
+commands:
+  chefao:
+    description: Controla os surgimentos de chefões.
+    usage: /chefao <start|stop|spawn|reload>
+    permission: chefao.admin
+permissions:
+  chefao.admin:
+    description: Permite controlar os chefões.
+    default: op

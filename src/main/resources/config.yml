@@ -1,0 +1,5 @@
+# Intervalo entre surgimentos automáticos (em segundos). Mínimo: 30.
+intervalo-segundos: 300
+
+# true = inicia o surgimento automático quando o servidor liga.
+spawn-automatico-ao-iniciar: false
