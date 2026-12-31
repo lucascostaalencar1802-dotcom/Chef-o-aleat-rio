@@ -1,33 +1,29 @@
 name: Maven Publish
 
-on:
+'on':
 push:
-branches:
-- main
-- master
+branches: [main, master]
 workflow_dispatch:
 
 jobs:
 build:
 runs-on: ubuntu-latest
-
 steps:
-  - name: Baixar código
-    uses: actions/checkout@v4
+- name: Checkout
+uses: actions/checkout@v4
 
-  - name: Configurar Java 17
+  - name: Setup Java
     uses: actions/setup-java@v4
     with:
       distribution: temurin
       java-version: '17'
       cache: maven
 
-  - name: Compilar plugin
-    run: mvn clean package
+  - name: Build Maven
+    run: mvn -B clean package
 
-  - name: Publicar JAR como Artifact
+  - name: Upload JAR
     uses: actions/upload-artifact@v4
     with:
       name: ChefaoAleatorio-JAR
       path: target/ChefaoAleatorio-1.0.0.jar
-      if-no-files-found: error
