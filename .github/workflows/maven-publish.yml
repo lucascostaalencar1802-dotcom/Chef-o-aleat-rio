@@ -2,15 +2,18 @@ name: Maven Publish
 
 'on':
 push:
-branches: [main, master]
+branches:
+- main
+- master
 workflow_dispatch:
 
 jobs:
 build:
 runs-on: ubuntu-latest
+
 steps:
-- name: Checkout
-uses: actions/checkout@v4
+  - name: Checkout
+    uses: actions/checkout@v4
 
   - name: Setup Java
     uses: actions/setup-java@v4
@@ -27,3 +30,4 @@ uses: actions/checkout@v4
     with:
       name: ChefaoAleatorio-JAR
       path: target/ChefaoAleatorio-1.0.0.jar
+      if-no-files-found: error
