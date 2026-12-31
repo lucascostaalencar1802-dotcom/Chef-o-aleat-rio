@@ -1,11 +1,7 @@
-name: Build ChefaoAleatorio
+name: Maven Publish
 
 on:
 push:
-branches:
-- main
-- master
-pull_request:
 branches:
 - main
 - master
@@ -29,9 +25,9 @@ steps:
   - name: Compilar plugin
     run: mvn clean package
 
-  - name: Salvar arquivo JAR
+  - name: Publicar JAR como Artifact
     uses: actions/upload-artifact@v4
     with:
-      name: ChefaoAleatorio
+      name: ChefaoAleatorio-JAR
       path: target/ChefaoAleatorio-1.0.0.jar
       if-no-files-found: error
